@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Martabak Raja Mas Akrom| Premium & Lembut</title>
+    <!-- Google Fonts: Poppins & Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons for Beautiful Visuals -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                            900: '#78350f',
+                            950: '#451a03',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth fade-in animation for tab transitions */
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar for premium touch */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #451a03;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fbbf24;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b;
+        }
+    </style>
+</head>
+
+<body class="bg-stone-900 text-stone-100 font-sans min-h-screen flex flex-col selection:bg-brand-500 selection:text-brand-950">
+
+    <!-- Sticky Glassmorphic Navbar -->
+    <nav class="sticky top-0 z-50 bg-stone-950/90 backdrop-blur-md border-b border-stone-800 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="switchTab('home')">
+                    <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-stone-950 to-stone-900 flex items-center justify-center shadow-lg border border-brand-500/50 hover:border-brand-400 transition-all duration-300 overflow-hidden">
+                        <img src="/umkm/ChatGPT Image 9 Jun 2026, 13.05.48.png" alt="Logo Martabak Mas Akrom" class="w-full h-full object-cover scale-110 hover:scale-125 transition duration-300">
+                    </div>
+                    <div>
+                        <span class="block text-xl font-extrabold text-white tracking-wide font-serif" id="nav-brand-title">Martabak Raja Mas Akrom</span>
+                        <span class="block text-xs text-brand-400 tracking-widest uppercase font-semibold">Martabak Manis Jumbo Premium</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <button onclick="switchTab('home')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition duration-300 hover:text-brand-400 text-brand-400 border-b-2 border-brand-500" data-tab="home">Beranda</button>
+                    <button onclick="switchTab('katalog')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition duration-300 hover:text-brand-400 text-stone-300" data-tab="katalog">Katalog Menu</button>
+                    <button onclick="switchTab('tentang')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition duration-300 hover:text-brand-400 text-stone-300" data-tab="tentang">Tentang Kami</button>
+                    <button onclick="switchTab('bayar')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition duration-300 hover:text-brand-400 text-stone-300 flex items-center gap-2" data-tab="bayar">
+                        <span>Keranjang</span>
+                        <span id="cart-badge-desktop" class="bg-red-500 text-white text-xs px-2 py-0.5 rounded-full hidden">0</span>
+                    </button>
+                    <button onclick="switchTab('kontak')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition duration-300 hover:text-brand-400 text-stone-300" data-tab="kontak">Kontak</button>
+                    <button onclick="switchTab('admin')" class="bg-stone-800 text-brand-300 hover:bg-brand-500 hover:text-stone-950 px-4 py-2 rounded-xl text-xs font-bold transition duration-300 flex items-center gap-2 border border-brand-500/30">
+                        <i class="fa-solid fa-sliders"></i> Kelola Toko
+                    </button>
+                </div>
+
+                <!-- Cart Button for Quick Mobile Access -->
+                <div class="flex md:hidden items-center gap-3">
+                    <button onclick="switchTab('bayar')" class="relative p-2 text-stone-300 hover:text-brand-400 transition">
+                        <i class="fa-solid fa-cart-shopping text-xl"></i>
+                        <span id="cart-badge-mobile" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full hidden">0</span>
+                    </button>
+                    <!-- Mobile Hamburger -->
+                    <button onclick="toggleMobileMenu()" class="text-stone-300 hover:text-brand-400 p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Dropdown -->
+        <div class="hidden md:hidden bg-stone-950 border-t border-stone-800 animate-fadeIn" id="mobile-menu">
+            <div class="px-2 pt-2 pb-4 space-y-1 sm:px-3">
+                <button onclick="switchTab('home')" class="mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-base font-semibold text-brand-400 bg-stone-900" data-tab="home">Beranda</button>
+                <button onclick="switchTab('katalog')" class="mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-base font-medium text-stone-300" data-tab="katalog">Katalog </button>
+                <button onclick="switchTab('tentang')" class="mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-base font-medium text-stone-300" data-tab="tentang">Tentang Kami</button>
+                <button onclick="switchTab('bayar')" class="mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-base font-medium text-stone-300 flex justify-between items-center" data-tab="bayar">
+                    <span>Keranjang & Pembayaran</span>
+                    <span id="cart-badge-mobile-menu" class="bg-red-500 text-white text-xs px-2 py-0.5 rounded-full hidden">0</span>
+                </button>
+                <button onclick="switchTab('kontak')" class="mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-base font-medium text-stone-300" data-tab="kontak">Kontak</button>
+                <div class="pt-2 border-t border-stone-800 mt-2">
+                    <button onclick="switchTab('admin')" class="w-full bg-brand-500 text-stone-950 hover:bg-brand-400 px-4 py-2.5 rounded-lg text-sm font-bold transition duration-300 text-center block">
+                        <i class="fa-solid fa-sliders mr-2"></i> Kelola Toko (Ganti Gambar)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content App Views -->
+    <main class="flex-grow">
+
+        <!-- VIEW: BERANDA (HOME) -->
+        <div id="view-home" class="tab-content active">
+            <!-- Hero Section -->
+            <section class="relative min-h-[85vh] flex items-center justify-center overflow-hidden py-16 bg-cover bg-center" id="hero-section" style="background-image: linear-gradient(rgba(28, 25, 23, 0.8), rgba(28, 25, 23, 0.9)), url('https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1200&auto=format&fit=crop');">
+                <!-- Floating Decorative Shapes -->
+                <div class="absolute inset-0 z-0 bg-gradient-to-t from-stone-900 via-transparent to-transparent"></div>
+                <div class="absolute top-10 left-10 w-24 h-24 bg-brand-500/10 rounded-full blur-2xl"></div>
+                <div class="absolute bottom-10 right-10 w-40 h-40 bg-yellow-400/10 rounded-full blur-3xl"></div>
+
+                <div class="max-w-5xl mx-auto px-4 text-center relative z-10">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-500/20 text-brand-300 border border-brand-500/30 text-xs sm:text-sm font-semibold tracking-wide uppercase mb-6 animate-bounce">
+                        <i class="fa-solid fa-fire text-amber-500"></i> Premium & Terlezat di Kota Anda!
+                    </span>
+                    <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-extrabold text-white leading-tight mb-6" id="hero-main-title">
+                        Sajian Martabak Manis <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-yellow-300 underline decoration-brand-500">Mas Akrom</span>
+                    </h1>
+                    <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-stone-300 font-light mb-10 leading-relaxed" id="hero-sub-title">
+                        Merasakan sensasi kelembutan adonan legendaris rahasia keluarga, dipadu dengan lelehan mentega premium Wysman dan taburan topping melimpah yang lumer di setiap gigitan.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4 max-w-md mx-auto">
+                        <button onclick="switchTab('katalog')" class="w-full sm:w-auto bg-gradient-to-r from-brand-500 to-yellow-400 text-stone-950 font-bold px-8 py-4 rounded-xl shadow-lg hover:shadow-brand-500/20 hover:scale-105 transition duration-300 text-lg flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-utensils"></i> Pesan Sekarang
+                        </button>
+                        <button onclick="switchTab('tentang')" class="w-full sm:w-auto bg-stone-800/80 hover:bg-stone-800 text-white border border-stone-700 hover:border-stone-600 px-8 py-4 rounded-xl transition duration-300 font-semibold text-lg flex items-center justify-center gap-2">
+                            Pelajari Rahasia Kami
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Keunggulan (USP Section) -->
+            <section class="py-20 bg-stone-900 border-t border-stone-800 relative">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-16">
+                        <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-white">Mengapa Memilih Kami?</h2>
+                        <div class="w-24 h-1.5 bg-brand-500 mx-auto mt-4 rounded-full"></div>
+                        <p class="text-stone-400 mt-4">Kami percaya kualitas bahan adalah kunci rasa kebahagiaan yang sejati.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Card 1 -->
+                        <div class="bg-stone-950 p-8 rounded-2xl border border-stone-800 hover:border-brand-500/40 transition duration-300 transform hover:-translate-y-2 group shadow-xl bg-cover bg-center relative overflow-hidden"
+     style="background-image: url('/umkm/sarang\ tawon.jpg');">
+
+    <!-- Overlay Gelap -->
+    <div class="absolute inset-0 bg-black/70"></div>
+
+    <!-- Content -->
+    <div class="relative z-10">
+        
+        
+        <h3 class="text-xl font-bold text-White-400 mb-3">Adonan Rahasia Premium</h3>
+        <p class="text-White-400"
+        > Adonan bertekstur sarang tawon yang sangat empuk, tebal, lembut luar biasa, serta tetap lezat dinikmati hingga keesokan harinya.
+        </p></p>
+           
+    </div>
+
+</div>
+                        <!-- Card 2 -->
+                       <div class="bg-stone-950 p-8 rounded-2xl border border-stone-800 hover:border-brand-500/40 transition duration-300 transform hover:-translate-y-2 group shadow-xl bg-cover bg-center relative overflow-hidden"
+     style="background-image: url('/umkm/Mentega\ wysman.webp');">
+
+    <!-- Overlay Gelap -->
+    <div class="absolute inset-0 bg-black/70"></div>
+
+    <!-- Content -->
+    <div class="relative z-10">
+        
+        
+        <h3 class="text-xl font-bold text-White-400 mb-3">Menggunakan Mentega Wysman</h3>
+        <p class="text-White-400"
+        > Kami hanya menggunakan mentega legendaris Wysman murni untuk memastikan aroma harum yang istimewa dan rasa gurih yang kaya.
+        </p></p>
+           
+    </div>
+
+</div>
+                        <!-- Card 3 -->
+                         <div class="bg-stone-950 p-8 rounded-2xl border border-stone-800 hover:border-brand-500/40 transition duration-300 transform hover:-translate-y-2 group shadow-xl bg-cover bg-center relative overflow-hidden"
+     style="background-image: url('/umkm/Toping.webp');">
+
+    <!-- Overlay Gelap -->
+    <div class="absolute inset-0 bg-black/70"></div>
+
+    <!-- Content -->
+    <div class="relative z-10">
+        
+        
+        <h3 class="text-xl font-bold text-White-400 mb-3">Menggunakan Toping Yang Melimpah</h3>
+        <p class="text-White-400"
+        > Dari keju cheddar parut tebal, butiran cokelat meises terbaik, hingga aneka kreasi modern yang tumpah ruah di setiap loyang.
+        </p></p>
+           
+    </div>
+
+</div>
+            </section>
+
+            <!-- Populer / Promo Section -->
+            <section class="py-20 bg-stone-950 relative overflow-hidden">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row items-center justify-between mb-12">
+                        <div>
+                            <span class="text-brand-400 text-sm font-bold uppercase tracking-wider">Favorit Mas Akrom</span>
+                            <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-white mt-1">Menu Populer Bulan Ini</h2>
+                        </div>
+                        <button onclick="switchTab('katalog')" class="mt-4 md:mt-0 text-brand-400 hover:text-brand-300 font-bold flex items-center gap-2 group">
+                            Lihat Seluruh Katalog <i class="fa-solid fa-arrow-right transition group-hover:translate-x-1"></i>
+                        </button>
+                    </div>
+
+                    <!-- Dyn Menu Populer -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="featured-products-container">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- VIEW: KATALOG -->
+        <div id="view-katalog" class="tab-content">
+            <section class="py-16 bg-stone-900">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="text-brand-400 text-sm font-bold uppercase tracking-wider">Menu Istimewa</span>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-white mt-1">Katalog Rasa</h2>
+                        <p class="text-stone-400 mt-3">Silakan pilih varian favorit Anda. Anda juga bisa menambahkan extra topping di halaman keranjang belanja!</p>
+                    </div>
+
+                    <!-- Category Filter Controls -->
+                    <div class="flex flex-wrap justify-center gap-3 mb-10">
+                        <button onclick="filterCatalog('all')" id="filter-btn-all" class="filter-btn px-6 py-2.5 rounded-full text-sm font-bold transition duration-300 bg-brand-500 text-stone-950">
+                            Semua Menu
+                        </button>
+                        <button onclick="filterCatalog('klasik')" id="filter-btn-klasik" class="filter-btn px-6 py-2.5 rounded-full text-sm font-bold transition duration-300 bg-stone-800 text-stone-300 hover:bg-stone-700">
+                            Klasik Tebal
+                        </button>
+                        <button onclick="filterCatalog('premium')" id="filter-btn-premium" class="filter-btn px-6 py-2.5 rounded-full text-sm font-bold transition duration-300 bg-stone-800 text-stone-300 hover:bg-stone-700">
+                            Eksklusif Premium
+                        </button>
+                        <button onclick="filterCatalog('tipker')" id="filter-btn-tipker" class="filter-btn px-6 py-2.5 rounded-full text-sm font-bold transition duration-300 bg-stone-800 text-stone-300 hover:bg-stone-700">
+                            Tipis Kering (Tipker)
+                        </button>
+                    </div>
+
+                    <!-- Catalog Items Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="catalog-grid">
+                        <!-- Populated dynamic catalog items by JavaScript -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- VIEW: TENTANG -->
+        <div id="view-tentang" class="tab-content">
+            <section class="py-16 bg-stone-900">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <span class="text-brand-400 text-sm font-bold uppercase tracking-wider">Kisah Kami</span>
+                            <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-white mt-1 mb-6">Warisan Rasa Autentik Mas Akrom</h2>
+                            <p class="text-stone-300 leading-relaxed mb-4">
+                                Bermula dari sebuah gerobak sederhana di sudut jalan raya, Mas Akrom berdedikasi menciptakan adonan martabak yang tidak sekadar manis, tetapi juga memberikan kehangatan sejati. Melalui proses fermentasi adonan yang sempurna serta pemilihan tepung gandum protein khusus, lahirlah tekstur martabak bersarang yang lembut tiada tara.
+                            </p>
+                            <p class="text-stone-300 leading-relaxed mb-6">
+                                Setiap hari, kami mengontrol secara ketat kualitas bahan mentah, mulai dari telur segar langsung dari peternakan, keju berkualitas terbaik, susu kental manis legendaris, hingga mentega murni terkemuka **Wysman**. Kami berkomitmen untuk selalu menghadirkan kelezatan yang konsisten di setiap gigitan martabak kami.
+                            </p>
+                            <div class="grid grid-cols-3 gap-4 border-t border-stone-800 pt-6">
+                                <div>
+                                    <span class="block text-3xl font-extrabold text-brand-400 font-serif">10+</span>
+                                    <span class="text-xs text-stone-400">Pilihan Varian Rasa</span>
+                                </div>
+                                <div>
+                                    <span class="block text-3xl font-extrabold text-brand-400 font-serif">100%</span>
+                                    <span class="text-xs text-stone-400">Halal & Higienis</span>
+                                </div>
+                                <div>
+                                    <span class="block text-3xl font-extrabold text-brand-400 font-serif">24h</span>
+                                    <span class="text-xs text-stone-400">Kelembutan Adonan</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <img src="/umkm/Gemini_Generated_Image_4kdilp4kdilp4kdi.png" alt="Martabak Baking Process" class="rounded-3xl shadow-2xl border-4 border-stone-800 w-full object-cover h-[450px]">
+                            <div class="absolute -bottom-6 -left-6 bg-brand-500 text-stone-950 p-6 rounded-2xl shadow-xl max-w-xs border border-brand-300 hidden sm:block">
+                                <p class="italic text-sm font-semibold">"Adonan lembut yang harum mentega Wysman selalu berhasil menghadirkan kehangatan malam bersama keluarga."</p>
+                                <span class="block mt-2 text-xs font-bold text-brand-950 text-right">— Mas Akrom</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- VIEW: BAYAR (CART & CHECKOUT) -->
+        <div id="view-bayar" class="tab-content">
+            <section class="py-16 bg-stone-900">
+                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-white text-center mb-12">Keranjang Belanja</h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                        <!-- Left: Cart Items List -->
+                        <div class="lg:col-span-7 bg-stone-950 p-6 rounded-2xl border border-stone-800 shadow-xl">
+                            <h3 class="text-xl font-bold text-white mb-6 flex items-center justify-between border-b border-stone-800 pb-3">
+                                <span>Daftar Pesanan</span>
+                                <span id="cart-count-title" class="text-sm bg-brand-500/20 text-brand-300 px-3 py-1 rounded-full font-normal">0 Item</span>
+                            </h3>
+
+                            <!-- Cart Items Container -->
+                            <div class="space-y-4 max-h-[400px] overflow-y-auto pr-2" id="cart-items-list">
+                                <!-- Dynamic Cart Items go here -->
+                                <div class="text-center py-12 text-stone-500">
+                                    <i class="fa-solid fa-cart-arrow-down text-5xl mb-4 text-stone-600"></i>
+                                    <p>Keranjang Anda kosong. Silakan kunjungi katalog untuk memesan martabak hangat!</p>
+                                    <button onclick="switchTab('katalog')" class="mt-4 bg-brand-500/20 hover:bg-brand-500 hover:text-stone-950 border border-brand-500/30 text-brand-300 text-xs px-4 py-2 rounded-lg transition duration-300 font-bold">
+                                        Lihat Menu
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Extras / Addon Selection -->
+                            <div class="mt-8 pt-6 border-t border-stone-800">
+                                <h4 class="text-sm font-extrabold text-brand-400 uppercase tracking-widest mb-4">Tambahkan Topping Ekstra?</h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <label class="flex items-center gap-3 p-3 rounded-xl bg-stone-900/60 border border-stone-800 hover:border-brand-500/40 cursor-pointer transition">
+                                        <input type="checkbox" id="extra-wysman" onchange="toggleExtra('wysman')" class="w-5 h-5 accent-brand-500 rounded">
+                                        <div class="text-xs">
+                                            <span class="block font-bold text-stone-100">Ekstra Butter Wysman</span>
+                                            <span class="text-stone-400">+Rp 8.000 / loyang</span>
+                                        </div>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-3 rounded-xl bg-stone-900/60 border border-stone-800 hover:border-brand-500/40 cursor-pointer transition">
+                                        <input type="checkbox" id="extra-cheese" onchange="toggleExtra('cheese')" class="w-5 h-5 accent-brand-500 rounded">
+                                        <div class="text-xs">
+                                            <span class="block font-bold text-stone-100">Ekstra Keju Cheddar</span>
+                                            <span class="text-stone-400">+Rp 5.000 / loyang</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Checkout Details Form -->
+                        <div class="lg:col-span-5 bg-stone-950 p-6 rounded-2xl border border-stone-800 shadow-xl h-fit">
+                            <h3 class="text-xl font-bold text-white mb-6 border-b border-stone-800 pb-3">Ringkasan & Kontak</h3>
+
+                            <!-- Order Summary Details -->
+                            <div class="space-y-3 mb-6 bg-stone-900 p-4 rounded-xl text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-stone-400">Total Harga Menu</span>
+                                    <span id="summary-subtotal" class="font-bold text-white">Rp 0</span>
+                                </div>
+                                <div class="flex justify-between" id="summary-addon-row">
+                                    <span class="text-stone-400">Topping Ekstra</span>
+                                    <span id="summary-addons" class="font-bold text-white">Rp 0</span>
+                                </div>
+                                <div class="flex justify-between border-t border-stone-800 pt-3">
+                                    <span class="text-stone-300 font-semibold">Total Pembayaran</span>
+                                    <span id="summary-total" class="font-extrabold text-brand-400 text-lg">Rp 0</span>
+                                </div>
+                            </div>
+
+                            <!-- Checkout Form Inputs -->
+                            <form id="checkout-form" class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-400 uppercase tracking-wider mb-1">Nama Pemesan</label>
+                                    <input type="text" id="cust-name" required placeholder="Contoh: Budi Santoso" class="w-full bg-stone-900 border border-stone-800 focus:border-brand-500 rounded-xl px-4 py-2.5 text-white placeholder-stone-600 focus:outline-none transition">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-400 uppercase tracking-wider mb-1">Nomor WhatsApp Aktif</label>
+                                    <input type="tel" id="cust-phone" required placeholder="Contoh: 08123456789" class="w-full bg-stone-900 border border-stone-800 focus:border-brand-500 rounded-xl px-4 py-2.5 text-white placeholder-stone-600 focus:outline-none transition">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-400 uppercase tracking-wider mb-1">Metode Pengambilan</label>
+                                    <select id="cust-method" onchange="toggleAddressField()" class="w-full bg-stone-900 border border-stone-800 focus:border-brand-500 rounded-xl px-4 py-2.5 text-white focus:outline-none transition">
+                                        <option value="pickup">Ambil Langsung di Kedai (Mas Akrom)</option>
+                                        <option value="delivery">Antar via Ojek Online (Ongkir ditanggung pembeli)</option>
+                                    </select>
+                                </div>
+
+                                <div id="address-field" class="hidden">
+                                    <label class="block text-xs font-semibold text-stone-400 uppercase tracking-wider mb-1">Alamat Pengiriman Lengkap</label>
+                                    <textarea id="cust-address" placeholder="Tuliskan alamat lengkap pengiriman..." rows="2" class="w-full bg-stone-900 border border-stone-800 focus:border-brand-500 rounded-xl px-4 py-2.5 text-white placeholder-stone-600 focus:outline-none transition"></textarea>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-400 uppercase tracking-wider mb-1">Catatan Tambahan (Opsional)</label>
+                                    <input type="text" id="cust-notes" placeholder="Contoh: Potong sedang, mentega agak tebal..." class="w-full bg-stone-900 border border-stone-800 focus:border-brand-500 rounded-xl px-4 py-2.5 text-white placeholder-stone-600 focus:outline-none transition">
+                                </div>
+
+                                <!-- Payment Gateway Info (QRIS / Bank) -->
+                                <div class="bg-gradient-to-r from-brand-950 to-stone-900 p-4 rounded-xl border border-brand-500/20 text-xs text-stone-300">
+                                    <p class="font-bold text-white mb-1"><i class="fa-solid fa-circle-info text-brand-400"></i> Informasi Pembayaran:</p>
+                                    <p>Setelah melakukan checkout, order akan dikirim langsung ke WhatsApp Admin Mas Akrom. Anda bisa melakukan pembayaran via transfer bank / QRIS saat pesanan divalidasi Mas Akrom.</p>
+                                </div>
+
+                                <button type="button" onclick="submitOrder()" class="w-full bg-gradient-to-r from-brand-500 to-yellow-400 hover:from-brand-600 hover:to-yellow-500 text-stone-950 font-extrabold py-3.5 rounded-xl shadow-lg hover:shadow-brand-500/20 transform hover:-translate-y-0.5 transition duration-300 flex items-center justify-center gap-2">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i> Kirim Pesanan via WhatsApp
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- VIEW: KONTAK -->
+        <div id="view-kontak" class="tab-content">
+            <section class="py-16 bg-stone-900">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-16">
+                        <span class="text-brand-400 text-sm font-bold uppercase tracking-wider">Lokasi & Kontak</span>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-white mt-1">Hubungi Kedai Kami</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        <!-- Location & Info -->
+                        <div class="space-y-8">
+                            <div class="bg-stone-950 p-6 rounded-2xl border border-stone-800">
+                                <h3 class="text-xl font-bold text-white mb-6">Informasi Jam Operasional</h3>
+                                <ul class="space-y-4">
+                                    <li class="flex justify-between items-center border-b border-stone-800 pb-2">
+                                        <span class="text-stone-400">Senin - Kamis</span>
+                                        <span class="text-brand-300 font-semibold">16:00 - 22:30 WIB</span>
+                                    </li>
+                                    <li class="flex justify-between items-center border-b border-stone-800 pb-2">
+                                        <span class="text-stone-400">Jumat - Sabtu</span>
+                                        <span class="text-brand-300 font-semibold">16:00 - 23:30 WIB</span>
+                                    </li>
+                                    <li class="flex justify-between items-center">
+                                        <span class="text-stone-400">Minggu</span>
+                                        <span class="text-brand-300 font-semibold">14:00 - 02:00 WIB</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="space-y-6">
+                                <div class="flex gap-4">
+                                    <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-400 flex items-center justify-center text-xl flex-shrink-0 border border-brand-500/20">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-md font-bold text-white">Alamat Kedai 1</h4>
+                                        <p class="text-stone-400 text-sm mt-1">Jl. Teratai. 22, Area Kantor Bupati Oku Timur, Martapura, Oku Timur, Sumatera Selatan</p>
+                                        <h4 class="text-md font-bold text-white">Alamat Kedai 2</h4>
+                                        <p class="text-stone-400 text-sm mt-1">Jl. Gumawang. 25, Depan Lap.Koni Belitang, Belitang Madang Raya, Oku Timur, Sumatera Selatan</p>
+                                        <h4 class="text-md font-bold text-white">Alamat Kedai 3</h4>
+                                        <p class="text-stone-400 text-sm mt-1">Jl. Kotanegara. 14, Depan indomaret Kotanegara, Madang Suku II, Oku Timur, Sumatera Selatan</p>
+                                        <h4 class="text-md font-bold text-white">Alamat Kedai 4</h4>
+                                        <p class="text-stone-400 text-sm mt-1">Jl. Sudirman. 2 Area Jakabaring, Kota Palembang, Sumatera Selatan</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex gap-4">
+                                    <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-400 flex items-center justify-center text-xl flex-shrink-0 border border-brand-500/20">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-md font-bold text-white">Telepon / WhatsApp</h4>
+                                        <p class="text-stone-400 text-sm mt-1">0838-4938-5147 (Mas Akrom,Martapura)</p>
+                                        <p class="text-stone-400 text-sm mt-1">0838-4938-5148 (Mas Akrom,Belitang)</p>
+                                        <p class="text-stone-400 text-sm mt-1">0838-4938-5149 (Mas Akrom,Kotanegara)</p>
+                                        <p class="text-stone-400 text-sm mt-1">0838-4938-5150 (Mas Akrom,Palembang)</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex gap-4">
+                                    <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-400 flex items-center justify-center text-xl flex-shrink-0 border border-brand-500/20">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-md font-bold text-white">E-mail</h4>
+                                        <p class="text-stone-400 text-sm mt-1">martabakraja.masakrom@gmail.com</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Feedback Form -->
+                        <div class="bg-stone-950 p-8 rounded-2xl border border-stone-800 shadow-xl">
+                            <h3 class="text-xl font-bold text-white mb-6">Kirimkan Kritik & Saran</h3>
+                            <form id="contact-feedback-form" onsubmit="submitFeedback(event)" class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-400 uppercase tracking-wider mb-1">Nama Anda</label>
+                                    <input type="text" required placeholder="Mas Akrom" class="w-full bg-stone-900 border border-stone-800 focus:border-brand-500 rounded-xl px-4 py-2.5 text-white placeholder-stone-600 focus:outline-none transition">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-400 uppercase tracking-wider mb-1">Surel / Email</label>
+                                    <input type="email" required placeholder="MasAkrom22@gmail.com" class="w-full bg-stone-900 border border-stone-800 focus:border-brand-500 rounded-xl px-4 py-2.5 text-white placeholder-stone-600 focus:outline-none transition">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-400 uppercase tracking-wider mb-1">Pesan Feedback</label>
+                                    <textarea required rows="4" placeholder="Ketik pesan atau masukan positif Anda di sini..." class="w-full bg-stone-900 border border-stone-800 focus:border-brand-500 rounded-xl px-4 py-2.5 text-white placeholder-stone-600 focus:outline-none transition"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-brand-500 hover:bg-brand-400 text-stone-950 font-bold py-3 rounded-xl transition shadow-lg hover:shadow-brand-500/25">
+                                    Kirim Feedback
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- VIEW: ADMIN / STORE CONTROL PANEL -->
+        <div id="view-admin" class="tab-content">
+            <section class="py-16 bg-stone-900">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-12">
+                        <span class="bg-red-500/20 text-red-300 border border-red-500/30 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest"><i class="fa-solid fa-lock"></i> Mode Pengelola Kedai</span>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-white mt-3">Sistem Kelola Toko Interaktif</h2>
+                        <p class="text-stone-400 mt-2">Ubah foto martabak, harga, nama menu, background website, atau data lainnya secara langsung. Semua perubahan langsung ter-update seketika!</p>
+                    </div>
+
+                    <!-- Store Meta Customization Controls -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                        <div class="lg:col-span-5 bg-stone-950 p-6 rounded-2xl border border-stone-800 shadow-xl h-fit">
+                            <h3 class="text-xl font-bold text-white mb-6 border-b border-stone-800 pb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-palette text-brand-400"></i> Atribut Landing Page
+                            </h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-400 uppercase tracking-wider mb-1">Nama Toko Utama</label>
+                                    <input type="text" id="admin-shop-title" class="w-full bg-stone-900 border border-stone-800 focus:border-brand-500 rounded-xl px-4 py-2.5 text-white focus:outline-none transition">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-400 uppercase tracking-wider mb-1">Tagline Sub-Title</label>
+                                    <textarea id="admin-shop-subtitle" rows="3" class="w-full bg-stone-900 border border-stone-800 focus:border-brand-500 rounded-xl px-4 py-2.5 text-white focus:outline-none transition"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-stone-400 uppercase tracking-wider mb-1">Link Foto Background Hero (Bisa diganti!)</label>
+                                    <input type="text" id="admin-shop-bg" class="w-full bg-stone-900 border border-stone-800 focus:border-brand-500 rounded-xl px-4 py-2.5 text-white focus:outline-none transition">
+                                    <span class="text-[10px] text-stone-500 mt-1 block">Tempel link gambar dari Unsplash, Pexels, atau hosting foto pribadi Anda.</span>
+                                </div>
+                                <div class="pt-4 flex gap-3">
+                                    <button onclick="saveGlobalSettings()" class="w-full bg-brand-500 hover:bg-brand-400 text-stone-950 font-bold py-2.5 rounded-xl transition">
+                                        Simpan Atribut
+                                    </button>
+                                    <button onclick="resetToDefault()" class="w-full bg-stone-800 hover:bg-stone-700 text-red-400 font-bold py-2.5 rounded-xl transition">
+                                        Reset Default
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Menu Catalog Dynamic Customizer -->
+                        <div class="lg:col-span-7 bg-stone-950 p-6 rounded-2xl border border-stone-800 shadow-xl">
+                            <h3 class="text-xl font-bold text-white mb-6 border-b border-stone-800 pb-3 flex items-center justify-between">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-list-check text-brand-400"></i> Kelola Daftar Menu & Foto</span>
+                                <button onclick="openAddMenuModal()" class="bg-brand-500/20 hover:bg-brand-500 hover:text-stone-950 border border-brand-500/30 text-brand-300 text-xs px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1">
+                                    <i class="fa-solid fa-plus"></i> Tambah Menu
+                                </button>
+                            </h3>
+
+                            <!-- Dynamic Admin Edit Rows --> 
+                            <div class="space-y-4 max-h-[500px] overflow-y-auto pr-2" id="admin-menu-list">
+                                <!-- Populated dynamically by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- MODAL: ADD / EDIT MENU ITEM -->
+    <div id="menu-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden">
+        <div class="bg-stone-950 border border-stone-800 rounded-3xl p-6 w-full max-w-lg mx-4 relative shadow-2xl animate-fadeIn">
+            <button onclick="closeMenuModal()" class="absolute top-4 right-4 text-stone-400 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-2xl font-serif font-extrabold text-white mb-6" id="modal-title">Edit Varian Martabak</h3>
+            <form id="menu-form" onsubmit="saveMenuItem(event)" class="space-y-4">
+                <input type="hidden" id="modal-item-id">
+                
+                <div>
+                    <label class="block text-xs font-semibold text-stone-400 uppercase tracking-wider mb-1">Nama Varian Martabak</label>
+                    <input type="text" id="modal-item-name" required class="w-full bg-stone-900 border border-stone-800 focus:border-brand-500 rounded-xl px-4 py-2.5 text-white focus:outline-none transition">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-400 uppercase tracking-wider mb-1">Harga (Rp)</label>
+                        <input type="number" id="modal-item-price" required class="w-full bg-stone-900 border border-stone-800 focus:border-brand-500 rounded-xl px-4 py-2.5 text-white focus:outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-400 uppercase tracking-wider mb-1">Kategori</label>
+                        <select id="modal-item-category" class="w-full bg-stone-900 border border-stone-800 focus:border-brand-500 rounded-xl px-4 py-2.5 text-white focus:outline-none transition">
+                            <option value="klasik">Klasik Tebal</option>
+                            <option value="premium">Eksklusif Premium</option>
+                            <option value="tipker">Tipis Kering (Tipker)</option>
+                            
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-stone-400 uppercase tracking-wider mb-1">Link URL Foto Martabak (Bisa diganti bebas!)</label>
+                    <input type="text" id="modal-item-image" required class="w-full bg-stone-900 border border-stone-800 focus:border-brand-500 rounded-xl px-4 py-2.5 text-white focus:outline-none transition">
+                    <span class="text-[10px] text-stone-500 mt-1 block">Pastikan menggunakan URL gambar valid yang bisa diakses publik.</span>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-stone-400 uppercase tracking-wider mb-1">Keterangan / Deskripsi Topping</label>
+                    <textarea id="modal-item-desc" rows="3" required class="w-full bg-stone-900 border border-stone-800 focus:border-brand-500 rounded-xl px-4 py-2.5 text-white focus:outline-none transition"></textarea>
+                </div>
+
+                <div class="flex items-center gap-2 pt-4">
+                    <button type="button" onclick="closeMenuModal()" class="w-full bg-stone-800 hover:bg-stone-700 text-stone-300 font-bold py-3 rounded-xl transition">
+                        Batal
+                    </button>
+                    <button type="submit" class="w-full bg-brand-500 hover:bg-brand-400 text-stone-950 font-bold py-3 rounded-xl transition">
+                        Simpan Perubahan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast System -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 space-y-3 pointer-events-none"></div>
+
+    <!-- Footer Section -->
+    <footer class="bg-stone-950 border-t border-stone-800 py-12 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 border-b border-stone-800 pb-8 text-center md:text-left">
+                <!-- Col 1 -->
+                <div>
+                    <div class="flex items-center gap-3 justify-center md:justify-start mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden border border-brand-500/30 bg-stone-900">
+                            <img src="/umkm/ChatGPT Image 9 Jun 2026, 13.05.48.png" alt="Logo Martabak Mas Akrom" class="w-full h-full object-cover">
+                        </div>
+                        <span class="font-serif text-xl font-extrabold text-white">Martabak Mas Akrom</span>
+                    </div>
+                    <p class="text-stone-400 text-sm max-w-xs mx-auto md:mx-0">Menyajikan kebahagiaan rasa martabak manis kualitas bintang lima dengan harga bersahabat kaki lima sejak 2020.</p>
+                </div>
+                <!-- Col 2 -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-widest">Halaman Cepat</h4>
+                    <ul class="space-y-2 text-stone-400 text-sm">
+                        <li><button onclick="switchTab('home')" class="hover:text-brand-400 transition">Beranda Utama</button></li>
+                        <li><button onclick="switchTab('katalog')" class="hover:text-brand-400 transition">Katalog Menu</button></li>
+                        <li><button onclick="switchTab('tentang')" class="hover:text-brand-400 transition">Kisah Kami</button></li>
+                        <li><button onclick="switchTab('bayar')" class="hover:text-brand-400 transition">Keranjang & Bayar</button></li>
+                    </ul>
+                </div>
+                <!-- Col 3 -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-widest">Metode Pembayaran</h4>
+                    <p class="text-stone-400 text-sm mb-3">Kami menerima COD, Transfer Bank Mandiri/BCA, serta scan QRIS terintegrasi e-wallet.</p>
+                    <div class="flex gap-3 justify-center md:justify-start text-xl text-stone-500">
+                        <i class="fa-brands fa-cc-visa"></i>
+                        <i class="fa-solid fa-qrcode"></i>
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-between items-center text-center text-stone-500 text-xs gap-4">
+                <p>© 2026 Martabak Manis Mas Akrom | Semua Hak Cipta Dilindungi.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-stone-400"><i class="fa-brands fa-instagram"></i> @martabak.akrom</a>
+                    <a href="#" class="hover:text-stone-400"><i class="fa-brands fa-facebook"></i> Martabak Mas Akrom</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DEFAULT MENU DATABASE (In case local storage is empty)
+        const DEFAULT_MENU = [
+            {
+                id: 'menu-1',
+                name: 'Martabak Cokelat Kacang Wijen Klasik',
+                price: 35000,
+                category: 'klasik',
+                image: 'https://i.ytimg.com/vi/J9nqz2gufUE/maxresdefault.jpg',
+                desc: 'Martabak legendaris berpori lembut dipanggang sempurna, diolesi mentega tebal dan ditaburi butiran cokelat meises, kacang tanah sangrai, serta biji wijen wangi.'
+            },
+            {
+                id: 'menu-2',
+                name: 'Martabak Keju Susu Spesial',
+                price: 35000,
+                category: 'klasik',
+                image: 'https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/00883d73-1f0a-4af8-ac49-c58eb1d88feb_Go-Biz_20201114_185611.jpeg',
+                desc: 'Adonan lembut berlimpah keju parut cheddar berkualitas premium yang dipadu manis gurihnya susu kental manis gold.'
+            },
+            {
+                id: 'menu-3',
+                name: 'Martabak Pandan Jagung Keju',
+                price: 45000,
+                category: 'premium',
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6LkNmgWvB9va58qVvj46lqCeRGczT6S7l0YpL-6ZfLDkXqzvVEUny28bw&s=10',
+                desc: 'Menggunakan sari daun pandan alami yang harum, diisi jagung manis pipil segar yang renyah dan parutan keju gurih melimpah.'
+            },
+            {
+                id: 'menu-4',
+                name: 'Martabak Red Velvet Oreo Cream Cheese',
+                price: 55000,
+                category: 'premium',
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS50e8exEbbysEi151mRaWewnanjnfGSpgFNvMpYV-Rx4MHKLslei8pswRa&s=10',
+                desc: 'Adonan berwarna merah beludru mewah bercitarasa khas cokelat ringan, dipadu lumeran cream cheese lembut dan remahan biskuit Oreo renyah.'
+            },
+            {
+                id: 'menu-5',
+                name: 'Martabak Tipker Cokelat Keju Renyah',
+                price: 30000,
+                category: 'tipker',
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7JSelBIGYJG1-bfkjLaPrUHQvjtqlC6KCrfXy4bAmKaZF5q8RuGGumcou&s=10',
+                desc: 'Varian martabak tipis kering super krispi dengan olesan mentega harum, taburan cokelat meises lumer, dan keju parut.'
+            },
+            {
+                id: 'menu-6',
+                name: 'Martabak Sultan Full Wysman Black Forest',
+                price: 70000,
+                category: 'premium',
+                image: 'https://linggahouse.com/wp-content/uploads/2025/11/resep-martabak-manis-black-forest-terenak-5.webp',
+                desc: 'Adonan black forest kaya rasa dengan olesan full mentega impor Wysman 100%, bertabur chocolate chip, ceri hitam lumer, dan keju.'
+            },
+            {
+                id: 'menu-7',
+                name: 'Martabak Messes',
+                price: 20000,
+                category: 'klasik',
+                image: 'https://cdn.yummy.co.id/content-images/images/20210824/oDJ807mDUBCCQZJSO8GonoYDzpzbNLcM-31363239383031313238d41d8cd98f00b204e9800998ecf8427e.jpg?x-oss-process=image/resize,w_600,h_600,m_fill,image/format,webp',
+                desc: 'Isian meses cokelat yang meleleh saat martabak masih hangat. Rasanya manis dan menjadi salah satu topping klasik paling populer.'
+            },
+             {
+                id: 'menu-8',
+                name: 'Martabak Kacang',
+                price: 10000,
+                category: 'klasik',
+                image: 'https://rricoid-assets.obs.ap-southeast-4.myhuaweicloud.com/berita/Bengkulu/o/1759123431016-images_(2)/kayg3vhbr31mrd3.jpeg',
+                desc: 'Kombinasi manis cokelat dan gurih kacang. Banyak dianggap sebagai rasa martabak klasik yang paling legendaris.'
+            },
+             {
+                id: 'menu-9',
+                name: 'Martabak Keju Cokelat',
+                price: 20000,
+                category: 'klasik',
+                image: 'https://down-id.img.susercontent.com/file/94814e7c227ca4db9ae1892b3c313f0b',
+                desc: 'Perpaduan keju dan meses cokelat yang menghasilkan rasa manis-gurih. Salah satu menu terlaris di banyak gerai martabak.'
+            },
+            {
+                id: 'menu-10',
+                name: 'Martabak Pisang keju',
+                price: 30000,
+                category: 'klasik',
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAN7NiIsQBngDUVQ_f5ObV_DIQRgc8jAdqYw&s',
+                desc: 'Kombinasi pisang dan keju dengan rasa manis-gurih yang seimbang.'
+            },
+             {
+                id: 'menu-11',
+                name: 'Martabak Premium Cokelat Susu',
+                price: 60000,
+                category: 'premium',
+                image: 'https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/449aeb9e-56e5-4c46-b664-67bf2bc64d5f_Go-Biz_20250710_182116.jpeg',
+                desc: 'Adonan super lembut, menggunakan butter premium, meses cokelat dan susu kental manis.'
+            },
+             {
+                id: 'menu-12',
+                name: 'Martabak Durian Lumer',
+                price: 60000,
+                category: 'premium',
+                image: 'https://i0.wp.com/i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/c70e0ab7-e732-49b5-85c4-4c98e8d5351d_32488c3f-1303-45e5-a5d5-6c34b1ebf2ad_master-menu-item-image_1586222853927.jpg?resize=728%2C500',
+                desc: 'Isian durian melimpah dengan butter premium dan adonan lembut.'
+            },
+             {
+                id: 'menu-13',
+                name: 'Martabak Nutela Keju',
+                price: 80000,
+                category: 'premium',
+                image: 'https://img-global.cpcdn.com/recipes/d9549fcceca81cf8/1200x630cq80/photo.jpg',
+                desc: 'Menggunakan selai Nutella asli dan keju cheddar.'
+            },
+             {
+                id: 'menu-14',
+                name: 'Martabak Lotus Biscoff ',
+                price: 100000,
+                category: 'premium',
+                image: 'https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/b54d346c-4467-4678-8b02-5c6164a24b13_IMG_20190814_204003_408.jpg',
+                desc: 'Krim dan biskuit Lotus Biscoff dengan keju'
+            },
+             {
+                id: 'menu-15',
+                name: 'Martabak Matcha jepang',
+                price: 70000,
+                category: 'premium',
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7O7ybg00Da2B_uMYOazdNsFyqRwZFz58GdQ&s',
+                desc: 'Perpaduan bubuk matcha berkualitas dan keju creamy dengan rasa manis seimbang.'
+            },
+             {
+                id: 'menu-16',
+                name: 'Martabak Black Forest',
+                price: 70000,
+                category: 'premium',
+                image: 'https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/3a6e1af0-e853-4e8a-b7d6-505b71c154d1_Go-Biz_20230912_201825.jpeg',
+                desc: 'Cokelat black forest, meses premium, dan keju cheddar melimpah'
+            },
+             {
+                id: 'menu-17',
+                name: 'Martabak Toblerone Almond',
+                price: 80000,
+                category: 'premium',
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDU_PnDSbcufUHrjwAvqJIMrCRQtHtBHf6aA&s',
+                desc: 'Cokelat Toblerone dan almond panggang yang memberikan rasa manis serta tekstur crunchy.'
+            },
+             {
+                id: 'menu-18',
+                name: 'Martabak Ovomaltin Cream',
+                price: 90000,
+                category: 'premium',
+                image: 'https://martabakpizzaorins.com/wp-content/uploads/2018/02/MM-OVOMALTINE-4.jpg',
+                desc: 'Perpaduan krim Ovomaltine premium dengan taburan cokelat renyah.'
+            },
+             {
+                id: 'menu-19',
+                name: 'Martabak Ferrero Rocher Deluxe',
+                price: 150000,
+                category: 'premium',
+                image: 'https://cdn.antaranews.com/cache/1200x800/2016/02/20160212martabak_valentine.jpeg',
+                desc: 'Isian dan topping cokelat Ferrero Rocher asli dengan hazelnut premium'
+            },
+             {
+                id: 'menu-20',
+                name: 'Martabak Diamond Royal',
+                price: 150000,
+                category: 'premium',
+                image: 'https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/ab97a931-6bd9-426d-911d-fb2d9e865e19_6f3eaa82-ee79-4377-a25b-316b33635abb.jpg',
+                desc: 'Martabak super tebal dengan butter premium, cokelat Belgia, krim pistachio impor, Ferrero Rocher, keju premium, almond panggang, dan hiasan edible gold 24K. Dikemas dalam box eksklusif premium.'
+            },
+            {
+                id: 'menu-21',
+                name: 'Martabak Sultan Jatinagor',
+                price: 150000,
+                category: 'premium',
+                image: 'https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/7da96503-031a-4203-90d8-f1250127fa9e_Go-Biz_20211027_010717.jpeg',
+                desc: 'Isian dan topping yang begitu sangat melimpah ruah khas jatinagor'
+            },
+            {
+                id: 'menu-22',
+                name: 'Martabak Pisang Cokelat Premium',
+                price: 150000,
+                category: 'premium',
+                image: 'https://www.jagel.id/api/listimage/v/Martabak-Black-0-3465e986f8032911.jpg',
+                desc: 'pisang impor berkualitas tinggi kaya vitamin dipadukandengan cokelat premium'
+            },
+             {
+                id: 'menu-23',
+                name: 'Martabak Tipker Keju Coklat ',
+                price: 30000,
+                category: 'tipker',
+                image: 'https://martabakpizzaorins.com/wp-content/uploads/2020/09/TIPKER-COKLAT-KACANG-WIJEN-KEJU-1.jpg',
+                desc: 'Varian Topping lengkap, paling populer'
+            },
+             {
+                id: 'menu-24',
+                name: 'Martabak Tipker Durian',
+                price: 30000,
+                category: 'tipker',
+                image: 'https://i0.wp.com/i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/19240959-3fd0-461f-a30a-a713301ef6e2_menu-item-image_1672989520465.jpg',
+                desc: 'Varian Isi Durian Lokal Pilihan'
+            },
+             {
+                id: 'menu-25',
+                name: 'Martabak Tipker Nuttela ',
+                price: 30000,
+                category: 'tipker',
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSov2ghFsdfLSNJPuHq6VU6o1gJo_5b__HCug&s',
+                desc: 'Varian Nuttela Yang Enak'
+            },
+             {
+                id: 'menu-26',
+                name: 'Martabak Tipker Ovomaltine ',
+                price: 30000,
+                category: 'tipker',
+                image: 'https://martabakpizzaorins.com/wp-content/uploads/2020/09/TIPKER-OVOMALTINE1.jpg',
+                desc: 'Varian Rasa cokelat malt premium'
+            },
+             {
+                id: 'menu-27',
+                name: 'Martabak Tipker Coco ',
+                price: 30000,
+                category: 'tipker',
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDw4aXBwTzUviiXmLF8uSMtqr-iCipPDA9zcVdmTIK6kEtuCRah4XTLAQu&s=10',
+                desc: 'Varian Rasa Coco Premium'
+            },
+
+        ];
+
+        // DEFAULT STORE SETTINGS
+        const DEFAULT_SETTINGS = {
+            brandTitle: "Mas Akrom",
+            heroTitle: "Sajian Martabak Manis <span class='text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-yellow-300 underline decoration-brand-500'>Mas Akrom</span>",
+            heroSubtitle: "Merasakan sensasi kelembutan adonan legendaris rahasia keluarga, dipadu dengan lelehan mentega premium Wysman dan taburan topping melimpah yang lumer di setiap gigitan.",
+            heroBg: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1200&auto=format&fit=crop"
+        };
+
+        // APPLICATION STATE
+        let menuItems = [];
+        let shopSettings = {};
+        let cart = [];
+        let extras = {
+            wysman: false,
+            cheese: false
+        };
+
+        window.onload = function() {
+            // Load from Local Storage or set to Default
+            const storedMenu = localStorage.getItem('akrom_menu_items');
+            if (storedMenu) {
+                menuItems = JSON.parse(storedMenu);
+            } else {
+                menuItems = [...DEFAULT_MENU];
+                localStorage.setItem('akrom_menu_items', JSON.stringify(menuItems));
+            }
+
+            const storedSettings = localStorage.getItem('akrom_shop_settings');
+            if (storedSettings) {
+                shopSettings = JSON.parse(storedSettings);
+            } else {
+                shopSettings = {...DEFAULT_SETTINGS};
+                localStorage.setItem('akrom_shop_settings', JSON.stringify(shopSettings));
+            }
+
+            // Apply Settings to UI
+            applySettingsToUI();
+
+            // Populate Catalog & Popular Items
+            renderCatalog();
+            renderFeaturedProducts();
+            renderAdminMenuTable();
+
+            // Form preset data in admin panel
+            document.getElementById('admin-shop-title').value = shopSettings.brandTitle;
+            document.getElementById('admin-shop-subtitle').value = shopSettings.heroSubtitle;
+            document.getElementById('admin-shop-bg').value = shopSettings.heroBg;
+        }
+
+        function applySettingsToUI() {
+            document.getElementById('nav-brand-title').innerHTML = shopSettings.brandTitle;
+            document.getElementById('hero-main-title').innerHTML = shopSettings.heroTitle;
+            document.getElementById('hero-sub-title').textContent = shopSettings.heroSubtitle;
+            document.getElementById('hero-section').style.backgroundImage = `linear-gradient(rgba(28, 25, 23, 0.8), rgba(28, 25, 23, 0.9)), url('${shopSettings.heroBg}')`;
+        }
+
+        // Tab switching logic (SPA Routing Simulation)
+        function switchTab(tabId) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            // Show selected tab content
+            const activeTab = document.getElementById(`view-${tabId}`);
+            if (activeTab) {
+                activeTab.classList.add('active');
+            }
+
+            // Update Nav link styles for Desktop
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => {
+                if (btn.getAttribute('data-tab') === tabId) {
+                    btn.className = "nav-btn px-3 py-2 rounded-lg text-sm font-medium transition duration-300 hover:text-brand-400 text-brand-400 border-b-2 border-brand-500";
+                } else {
+                    btn.className = "nav-btn px-3 py-2 rounded-lg text-sm font-medium transition duration-300 hover:text-brand-400 text-stone-300";
+                }
+            });
+
+            // Update Nav link styles for Mobile Dropdown
+            const mobileBtns = document.querySelectorAll('.mobile-nav-btn');
+            mobileBtns.forEach(btn => {
+                if (btn.getAttribute('data-tab') === tabId) {
+                    btn.className = "mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-base font-semibold text-brand-400 bg-stone-900";
+                } else {
+                    btn.className = "mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-base font-medium text-stone-300";
+                }
+            });
+
+            // Auto Close mobile dropdown menu on select
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.add('hidden');
+            const menuIcon = document.getElementById('menu-icon');
+            menuIcon.className = "fa-solid fa-bars text-2xl";
+
+            // Scroll to Top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const isOpen = !mobileMenu.classList.contains('hidden');
+
+            if (isOpen) {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = "fa-solid fa-bars text-2xl";
+            } else {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.className = "fa-solid fa-xmark text-2xl";
+            }
+        }
+
+        // Customized beautifully styled Toast messages
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `flex items-center gap-3 px-5 py-3.5 rounded-xl border shadow-2xl transition duration-500 transform translate-y-5 opacity-0 ${
+                type === 'success' 
+                ? 'bg-stone-950 border-brand-500/50 text-white' 
+                : 'bg-stone-950 border-red-500/50 text-white'
+            }`;
+            
+            const icon = type === 'success' 
+                ? '<i class="fa-solid fa-circle-check text-brand-400 text-lg"></i>' 
+                : '<i class="fa-solid fa-circle-exclamation text-red-500 text-lg"></i>';
+
+            toast.innerHTML = `
+                ${icon}
+                <span class="text-sm font-semibold">${message}</span>
+            `;
+            
+            container.appendChild(toast);
+            
+            // Trigger animation
+            setTimeout(() => {
+                toast.classList.remove('translate-y-5', 'opacity-0');
+            }, 10);
+
+            // Remove toast after duration
+            setTimeout(() => {
+                toast.classList.add('translate-y-5', 'opacity-0');
+                setTimeout(() => toast.remove(), 500);
+            }, 3000);
+        }
+
+        // Render Catalog Section based on category
+        function renderCatalog(filter = 'all') {
+            const grid = document.getElementById('catalog-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? menuItems 
+                : menuItems.filter(item => item.category === filter);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 text-stone-500">
+                        <i class="fa-solid fa-cookie-bite text-5xl mb-4"></i>
+                        <p class="text-lg">Katalog menu kosong.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-stone-950 rounded-2xl border border-stone-800 overflow-hidden hover:border-brand-500/50 shadow-xl flex flex-col h-full transform transition duration-300 hover:-translate-y-1";
+                card.innerHTML = `
+                    <div class="relative h-56 overflow-hidden bg-stone-900">
+                        <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover transition duration-500 hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/600x400/292524/e7e5e4?text=${encodeURIComponent(item.name)}';">
+                        <span class="absolute top-4 left-4 bg-brand-500 text-stone-950 text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full border border-brand-300">
+                            ${formatCategory(item.category)}
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-white mb-2 leading-snug">${item.name}</h3>
+                        <p class="text-xs text-stone-400 font-light leading-relaxed mb-6 flex-grow">${item.desc}</p>
+                        <div class="flex items-center justify-between border-t border-stone-900 pt-4 mt-auto">
+                            <span class="text-brand-400 font-serif text-lg font-extrabold">${formatRupiah(item.price)}</span>
+                            <button onclick="addToCart('${item.id}')" class="bg-brand-500 hover:bg-brand-400 text-stone-950 px-4 py-2 rounded-xl text-xs font-extrabold transition duration-300 flex items-center gap-1.5 shadow-md">
+                                <i class="fa-solid fa-cart-plus"></i> Tambah
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter button highlighting
+        function filterCatalog(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.className = "filter-btn px-6 py-2.5 rounded-full text-sm font-bold transition duration-300 bg-stone-800 text-stone-300 hover:bg-stone-700";
+            });
+
+            const activeBtn = document.getElementById(`filter-btn-${category}`);
+            if (activeBtn) {
+                activeBtn.className = "filter-btn px-6 py-2.5 rounded-full text-sm font-bold transition duration-300 bg-brand-500 text-stone-950";
+            }
+
+            renderCatalog(category);
+        }
+
+        // Render Popular / Featured on Home
+        function renderFeaturedProducts() {
+            const container = document.getElementById('featured-products-container');
+            container.innerHTML = '';
+
+            // Get up to 3 featured items
+            const featured = menuItems.slice(0, 3);
+            featured.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-stone-900 rounded-2xl border border-stone-800 overflow-hidden hover:border-brand-500/30 transition shadow-xl flex flex-col h-full";
+                card.innerHTML = `
+                    <div class="relative h-48 overflow-hidden bg-stone-800">
+                        <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/600x400/292524/e7e5e4?text=${encodeURIComponent(item.name)}';">
+                        <div class="absolute inset-0 bg-gradient-to-t from-stone-900 to-transparent"></div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <h3 class="text-md font-bold text-white mb-2">${item.name}</h3>
+                        <p class="text-xs text-stone-400 font-light flex-grow leading-relaxed mb-4">${item.desc}</p>
+                        <div class="flex items-center justify-between mt-auto">
+                            <span class="text-brand-400 font-serif font-bold">${formatRupiah(item.price)}</span>
+                            <button onclick="addToCart('${item.id}')" class="bg-brand-500/20 hover:bg-brand-500 hover:text-stone-950 border border-brand-500/30 text-brand-300 hover:border-transparent px-4 py-2 rounded-xl text-xs font-bold transition duration-300">
+                                Beli
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Helper formatting functions
+        function formatCategory(cat) {
+            if (cat === 'klasik') return 'Klasik';
+            if (cat === 'premium') return 'Premium';
+            if (cat === 'tipker') return 'Tipker';
+            return cat;
+        }
+
+        function formatRupiah(num) {
+            return 'Rp ' + num.toLocaleString('id-ID');
+        }
+
+
+        // CART OPERATIONS
+        function addToCart(id) {
+            const item = menuItems.find(item => item.id === id);
+            if (!item) return;
+
+            const existing = cart.find(c => c.id === id);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ ...item, qty: 1 });
+            }
+
+            updateCartBadge();
+            renderCart();
+            showToast(`${item.name} berhasil ditambahkan ke keranjang!`, 'success');
+        }
+
+        function updateCartBadge() {
+            const totalQty = cart.reduce((acc, curr) => acc + curr.qty, 0);
+            
+            const badges = [
+                document.getElementById('cart-badge-desktop'),
+                document.getElementById('cart-badge-mobile'),
+                document.getElementById('cart-badge-mobile-menu')
+            ];
+
+            badges.forEach(badge => {
+                if (badge) {
+                    if (totalQty > 0) {
+                        badge.classList.remove('hidden');
+                        badge.textContent = totalQty;
+                    } else {
+                        badge.classList.add('hidden');
+                    }
+                }
+            });
+
+            document.getElementById('cart-count-title').textContent = `${totalQty} Item`;
+        }
+
+        function changeQty(id, delta) {
+            const idx = cart.findIndex(c => c.id === id);
+            if (idx === -1) return;
+
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+
+            updateCartBadge();
+            renderCart();
+        }
+
+        function toggleExtra(addon) {
+            extras[addon] = document.getElementById(`extra-${addon}`).checked;
+            renderCart();
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items-list');
+            
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-stone-500">
+                        <i class="fa-solid fa-cart-arrow-down text-5xl mb-4 text-stone-600"></i>
+                        <p>Keranjang Anda kosong. Silakan kunjungi katalog untuk memesan martabak hangat!</p>
+                        <button onclick="switchTab('katalog')" class="mt-4 bg-brand-500/20 hover:bg-brand-500 hover:text-stone-950 border border-brand-500/30 text-brand-300 text-xs px-4 py-2 rounded-lg transition duration-300 font-bold">
+                            Lihat Menu
+                        </button>
+                    </div>
+                `;
+                updateSummary(0);
+                return;
+            }
+
+            container.innerHTML = '';
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.qty;
+                subtotal += itemTotal;
+
+                const itemRow = document.createElement('div');
+                itemRow.className = "flex items-center gap-4 bg-stone-900 p-4 rounded-xl border border-stone-800";
+                itemRow.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-lg bg-stone-800" onerror="this.onerror=null; this.src='https://placehold.co/100x100/292524/e7e5e4?text=Martabak';">
+                    <div class="flex-grow">
+                        <span class="block text-xs text-brand-400 font-semibold mb-0.5 uppercase tracking-wide">${formatCategory(item.category)}</span>
+                        <h4 class="text-sm font-bold text-white line-clamp-1">${item.name}</h4>
+                        <span class="text-stone-400 text-xs">${formatRupiah(item.price)}</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="flex items-center border border-stone-700 rounded-lg overflow-hidden bg-stone-950">
+                            <button onclick="changeQty('${item.id}', -1)" class="px-2.5 py-1 text-stone-400 hover:text-white transition font-bold text-sm">-</button>
+                            <span class="px-2.5 text-xs text-white font-bold">${item.qty}</span>
+                            <button onclick="changeQty('${item.id}', 1)" class="px-2.5 py-1 text-stone-400 hover:text-white transition font-bold text-sm">+</button>
+                        </div>
+                        <span class="text-sm font-bold text-white min-w-[70px] text-right">${formatRupiah(itemTotal)}</span>
+                    </div>
+                `;
+                container.appendChild(itemRow);
+            });
+
+            updateSummary(subtotal);
+        }
+
+        function updateSummary(subtotal) {
+            let addonsTotal = 0;
+            const totalQty = cart.reduce((acc, curr) => acc + curr.qty, 0);
+
+            if (extras.wysman) addonsTotal += 8000 * totalQty;
+            if (extras.cheese) addonsTotal += 5000 * totalQty;
+
+            const total = subtotal + addonsTotal;
+
+            document.getElementById('summary-subtotal').textContent = formatRupiah(subtotal);
+            document.getElementById('summary-addons').textContent = formatRupiah(addonsTotal);
+            document.getElementById('summary-total').textContent = formatRupiah(total);
+        }
+
+        function toggleAddressField() {
+            const method = document.getElementById('cust-method').value;
+            const field = document.getElementById('address-field');
+            if (method === 'delivery') {
+                field.classList.remove('hidden');
+                document.getElementById('cust-address').required = true;
+            } else {
+                field.classList.add('hidden');
+                document.getElementById('cust-address').required = false;
+            }
+        }
+
+
+        // Checkout & WA API generation
+        function submitOrder() {
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const method = document.getElementById('cust-method').value;
+            const address = document.getElementById('cust-address').value.trim();
+            const notes = document.getElementById('cust-notes').value.trim();
+
+            if (cart.length === 0) {
+                showToast("Keranjang Anda masih kosong. Silakan belanja terlebih dahulu!", "error");
+                return;
+            }
+
+            if (!name || !phone) {
+                showToast("Harap lengkapi Nama Pemesan dan Nomor WhatsApp!", "error");
+                return;
+            }
+
+            if (method === 'delivery' && !address) {
+                showToast("Harap isi alamat lengkap pengiriman untuk opsi antar!", "error");
+                return;
+            }
+
+            // Compose WhatsApp order message template
+            let orderText = `*HALO MAS AKROM! SAYA MAU PESAN MARTABAK MANIS*\n\n`;
+            orderText += `--------------------------------------\n`;
+            orderText += `📋 *DETAIL PEMESANAN*\n`;
+            orderText += `--------------------------------------\n`;
+            
+            let itemTotal = 0;
+            cart.forEach((item, index) => {
+                const rowTotal = item.price * item.qty;
+                itemTotal += rowTotal;
+                orderText += `${index + 1}. *${item.name}* (x${item.qty})\n`;
+                orderText += `   Harga: ${formatRupiah(rowTotal)}\n\n`;
+            });
+
+            // Extra Toppings
+            let extraText = '';
+            let totalQty = cart.reduce((acc, curr) => acc + curr.qty, 0);
+            let extrasPrice = 0;
+            if (extras.wysman) {
+                extrasPrice += 8000 * totalQty;
+                extraText += `- Ekstra Mentega Wysman (x${totalQty})\n`;
+            }
+            if (extras.cheese) {
+                extrasPrice += 5000 * totalQty;
+                extraText += `- Ekstra Keju Cheddar (x${totalQty})\n`;
+            }
+
+            if (extraText) {
+                orderText += `➕ *TOPPING EKSTRA:* \n${extraText}\n`;
+            }
+
+            const grantTotal = itemTotal + extrasPrice;
+            orderText += `💵 *TOTAL PEMBAYARAN:* *${formatRupiah(grantTotal)}*\n`;
+            orderText += `--------------------------------------\n`;
+            orderText += `👤 *DATA PENERIMA & PENGAMBILAN*\n`;
+            orderText += `--------------------------------------\n`;
+            orderText += `• Nama: ${name}\n`;
+            orderText += `• No HP / WA: ${phone}\n`;
+            orderText += `• Metode: ${method === 'pickup' ? 'Ambil di Kedai Mas Akrom' : 'Kirim via Ojek Online'}\n`;
+            
+            if (method === 'delivery') {
+                orderText += `• Alamat: ${address}\n`;
+            }
+            if (notes) {
+                orderText += `• Catatan Khusus: _"${notes}"_\n`;
+            }
+            orderText += `--------------------------------------\n\n`;
+            orderText += `Mohon bantu divalidasi pesanannya ya Mas Akrom! Terima kasih.`;
+
+            // WhatsApp link encoding
+            // Mas Akrom official number mock: 6281234567890
+            const waNumber = '6283849395147'; 
+            const encodedText = encodeURIComponent(orderText);
+            const waUrl = `https://wa.me/${waNumber}?text=${encodedText}`;
+
+            // Reset cart on successful checkout
+            cart = [];
+            document.getElementById('checkout-form').reset();
+            document.getElementById('extra-wysman').checked = false;
+            document.getElementById('extra-cheese').checked = false;
+            extras = { wysman: false, cheese: false };
+            
+            updateCartBadge();
+            renderCart();
+
+            showToast("Sukses merangkum pesanan! Mengalihkan ke WhatsApp...", "success");
+
+            // Open WhatsApp in new tab
+            setTimeout(() => {
+                window.open(waUrl, '_blank');
+            }, 1000);
+        }
+
+        // Feedback submission handling
+        function submitFeedback(e) {
+            e.preventDefault();
+            showToast("Kritik & saran Anda berhasil dikirim! Terima kasih banyak atas dukungannya.", "success");
+            document.getElementById('contact-feedback-form').reset();
+        }
+
+
+        // ADMIN PANEL & LIVE CUSTOMIZATION ("Gambarnya bisa diganti")
+        function renderAdminMenuTable() {
+            const list = document.getElementById('admin-menu-list');
+            list.innerHTML = '';
+
+            menuItems.forEach(item => {
+                const row = document.createElement('div');
+                row.className = "flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-stone-900 border border-stone-800 rounded-xl gap-4";
+                row.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <img src="${item.image}" alt="${item.name}" class="w-14 h-14 object-cover rounded-lg bg-stone-800" onerror="this.onerror=null; this.src='https://placehold.co/100x100/292524/e7e5e4?text=Martabak';">
+                        <div>
+                            <h4 class="text-sm font-bold text-white line-clamp-1">${item.name}</h4>
+                            <div class="flex gap-2 items-center mt-1">
+                                <span class="bg-stone-950 text-brand-300 text-[10px] px-2 py-0.5 rounded-full font-bold uppercase">${formatCategory(item.category)}</span>
+                                <span class="text-xs text-stone-400 font-serif">${formatRupiah(item.price)}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 justify-end sm:justify-start">
+                        <button onclick="openEditMenuModal('${item.id}')" class="bg-stone-800 hover:bg-stone-700 text-brand-300 hover:text-brand-400 p-2 rounded-lg text-xs transition font-semibold flex items-center gap-1.5 border border-stone-700">
+                            <i class="fa-solid fa-pen-to-square"></i> Edit Menu
+                        </button>
+                        <button onclick="deleteMenuItem('${item.id}')" class="bg-stone-800 hover:bg-red-900/50 text-stone-500 hover:text-red-400 p-2 rounded-lg text-xs transition flex items-center gap-1.5 border border-stone-700 hover:border-red-500/30">
+                            <i class="fa-solid fa-trash-can"></i> Hapus
+                        </button>
+                    </div>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        // Global Shop Metadata updates
+        function saveGlobalSettings() {
+            const newTitle = document.getElementById('admin-shop-title').value.trim();
+            const newSubtitle = document.getElementById('admin-shop-subtitle').value.trim();
+            const newBg = document.getElementById('admin-shop-bg').value.trim();
+
+            if (!newTitle || !newSubtitle || !newBg) {
+                showToast("Semua field Atribut Landing Page wajib diisi!", "error");
+                return;
+            }
+
+            shopSettings.brandTitle = newTitle;
+            shopSettings.heroSubtitle = newSubtitle;
+            shopSettings.heroBg = newBg;
+            shopSettings.heroTitle = `Sajian Martabak Manis <span class='text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-yellow-300 underline decoration-brand-500'>${newTitle}</span>`;
+
+            localStorage.setItem('akrom_shop_settings', JSON.stringify(shopSettings));
+            applySettingsToUI();
+            showToast("Atribut Landing Page berhasil diperbarui!", "success");
+        }
+
+        function resetToDefault() {
+            if (confirm("Apakah Anda yakin ingin mengembalikan semua data ke pengaturan default bawaan?")) {
+                localStorage.removeItem('akrom_menu_items');
+                localStorage.removeItem('akrom_shop_settings');
+                
+                menuItems = [...DEFAULT_MENU];
+                shopSettings = {...DEFAULT_SETTINGS};
+
+                applySettingsToUI();
+                renderCatalog();
+                renderFeaturedProducts();
+                renderAdminMenuTable();
+
+                document.getElementById('admin-shop-title').value = shopSettings.brandTitle;
+                document.getElementById('admin-shop-subtitle').value = shopSettings.heroSubtitle;
+                document.getElementById('admin-shop-bg').value = shopSettings.heroBg;
+
+                showToast("Data toko telah berhasil di-reset ke default!", "success");
+            }
+        }
+
+        // Dynamic CRUD: Add / Edit menu item modal logic
+        function openAddMenuModal() {
+            document.getElementById('modal-title').textContent = "Tambah Varian Martabak Baru";
+            document.getElementById('modal-item-id').value = '';
+            document.getElementById('menu-form').reset();
+            document.getElementById('menu-modal').classList.remove('hidden');
+        }
+
+        function openEditMenuModal(id) {
+            const item = menuItems.find(item => item.id === id);
+            if (!item) return;
+
+            document.getElementById('modal-title').textContent = "Edit Detail Varian Martabak";
+            document.getElementById('modal-item-id').value = item.id;
+            document.getElementById('modal-item-name').value = item.name;
+            document.getElementById('modal-item-price').value = item.price;
+            document.getElementById('modal-item-category').value = item.category;
+            document.getElementById('modal-item-image').value = item.image;
+            document.getElementById('modal-item-desc').value = item.desc;
+
+            document.getElementById('menu-modal').classList.remove('hidden');
+        }
+
+        function closeMenuModal() {
+            document.getElementById('menu-modal').classList.add('hidden');
+        }
+
+        function saveMenuItem(e) {
+            e.preventDefault();
+
+            const id = document.getElementById('modal-item-id').value;
+            const name = document.getElementById('modal-item-name').value.trim();
+            const price = parseFloat(document.getElementById('modal-item-price').value);
+            const category = document.getElementById('modal-item-category').value;
+            const image = document.getElementById('modal-item-image').value.trim();
+            const desc = document.getElementById('modal-item-desc').value.trim();
+
+            if (id) {
+                // Editing existing
+                const idx = menuItems.findIndex(item => item.id === id);
+                if (idx !== -1) {
+                    menuItems[idx] = { id, name, price, category, image, desc };
+                    showToast("Detail varian martabak berhasil diperbarui!", "success");
+                }
+            } else {
+                // Adding new
+                const newId = 'menu-' + Date.now();
+                menuItems.push({ id: newId, name, price, category, image, desc });
+                showToast("Varian martabak baru berhasil ditambahkan!", "success");
+            }
+
+            // Save state to localstorage & re-render
+            localStorage.setItem('akrom_menu_items', JSON.stringify(menuItems));
+            renderCatalog();
+            renderFeaturedProducts();
+            renderAdminMenuTable();
+            closeMenuModal();
+        }
+
+        function deleteMenuItem(id) {
+            if (confirm("Apakah Anda yakin ingin menghapus varian martabak ini dari katalog?")) {
+                menuItems = menuItems.filter(item => item.id !== id);
+                localStorage.setItem('akrom_menu_items', JSON.stringify(menuItems));
+                
+                // If item in cart, remove it
+                cart = cart.filter(c => c.id !== id);
+                updateCartBadge();
+                renderCart();
+
+                renderCatalog();
+                renderFeaturedProducts();
+                renderAdminMenuTable();
+                showToast("Varian martabak berhasil dihapus!", "success");
+            }
+        }
+    </script>
+</body>
+
+</html>
